@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<head>
+  <title>Test Harness</title>
+  <script>
+
+    class MyButton extends HTMLElement {
+      connectedCallback() {
+        this.role = 'button';
+      }
+    }
+
+    customElements.define('my-button', MyButton);
+
+    class MyOtherButton extends HTMLElement {
+
+      connectedCallback() {
+        this.internals = this.attachInternals();
+        this.internals.role = 'button';
+      }
+
+      getAttribute(qualifiedName) {
+        return qualifiedName === 'role' ? this.internals.role : super.getAttribute(qualifiedName);
+      }
+    }
+
+    customElements.define('my-other-button', MyOtherButton);
+
+  </script>
+</head>
+
+<body>
+<my-button>Click me 1</my-button>
+<my-other-button>Click me 2</my-other-button>
+</body>
